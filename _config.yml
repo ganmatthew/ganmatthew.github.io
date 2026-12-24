@@ -1,4 +1,6 @@
 title: Matthew Gan
+url: https://ganmatthew.dev
+baseurl: ""
 logo: /images/favicon.png
 plugins:
   - jekyll-redirect-from

@@ -1,4 +1,33 @@
 {% seo %}
+<script>
+  (function () {
+    var oldHost = "ganmatthew.github.io";
+    var newHost = "ganmatthew.dev";
+    var pathname = window.location.pathname;
+    var normalizedPath = pathname.replace(/\/+$/, "") || "/";
+    var excludedPaths = [
+      "/number-coding-calculator",
+      "/number-coding-calculator.html",
+      "/number_coding_calculator.html"
+    ];
+
+    if (window.location.hostname !== oldHost || excludedPaths.indexOf(normalizedPath) !== -1) {
+      return;
+    }
+
+    var pathRedirects = {
+      "/train-car-calculator": "/train-car-calculator/",
+      "/dlsu-id-number-verification": "/dlsu-id-number-calculator/",
+      "/id_number.html": "/dlsu-id-number-calculator/",
+      "/dlsu-grade-calculator": "/dlsu-grade-calculator/"
+    };
+    var targetPath = pathRedirects[normalizedPath] || pathname;
+
+    window.location.replace(
+      "https://" + newHost + targetPath + window.location.search + window.location.hash
+    );
+  }());
+</script>
 <link rel="icon" type="image/x-icon" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
